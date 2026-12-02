@@ -156,5 +156,17 @@ document.querySelectorAll('.photo img').forEach(img=>{
 .fallback-symbol{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#fff9;color:#0b84af;font-size:31px;box-shadow:0 5px 16px #164b6220}
 .fallback-art strong{font-size:19px;font-weight:800}.fallback-art span{font-size:12px;color:#5c8194}
 </style>
+<script>
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[href*="wa.me"]');
+  if (link && window.ttq) {
+    e.preventDefault();
+    ttq.track('Contact');
+    setTimeout(function() {
+      window.location.href = link.href;
+    }, 500);
+  }
+});
+</script>
 </body>
 </html>
