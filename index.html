@@ -158,15 +158,19 @@ document.querySelectorAll('.photo img').forEach(img=>{
 </style>
 <script>
 document.addEventListener('click', function(e) {
-  const link = e.target.closest('a[href*="wa.me"]');
+  const link = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+
   if (link && window.ttq) {
     e.preventDefault();
+
     ttq.track('Contact');
+
     setTimeout(function() {
       window.location.href = link.href;
     }, 500);
   }
 });
 </script>
+
 </body>
 </html>
