@@ -74,20 +74,25 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <!-- TikTok Pixel Code End -->
 </head>
 <script>
-const servicesSection = document.getElementById('services');
+document.addEventListener('DOMContentLoaded', function () {
+  const servicesSection = document.getElementById('services');
 
-if (servicesSection && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        ttq.track('ViewContent');
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.3 });
+  if (servicesSection && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          ttq.track('ViewContent', {
+            content_id: 'cleaning-services',
+            content_type: 'product'
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
 
-  observer.observe(servicesSection);
-}
+    observer.observe(servicesSection);
+  }
+});
 </script><body>
 <header>
 <div class="nav">
